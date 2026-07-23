@@ -34,9 +34,9 @@ dizhu.kevinspace.org.cn
 
 | 主机记录 | 类型 | 值 | TTL |
 | --- | --- | --- | --- |
-| `dizhu` | `A` | `76.76.21.21` | `600` |
+| `dizhu` | `CNAME` | `cname.vercel-dns-0.com` | `600` |
 
-该记录由 Vercel 在添加域名时返回，并已通过 Google Public DNS 与实际 HTTPS 请求验证。
+该记录使用 Vercel 官方提供的通用子域名 CNAME 目标，并已通过 Google Public DNS 与实际 HTTPS 请求验证。
 
 ## 发布后验证
 
