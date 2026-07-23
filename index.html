@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f4937" />
+    <meta
+      name="description"
+      content="一个离线可用的三人斗地主手动计分器，支持快捷加减分、改名、撤销和历史记录。"
+    />
+    <title>斗地主计分</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="table-shell">
+      <header class="app-header">
+        <div class="corner-suits corner-suits--left" aria-hidden="true">
+          <span>♠</span><span>♦</span>
+        </div>
+        <div class="title-rule" aria-hidden="true"></div>
+        <h1>斗地主计分</h1>
+        <div class="header-actions">
+          <button class="utility-button" id="undoButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 7 4 12l5 5" />
+              <path d="M5 12h8a6 6 0 1 1 0 12" transform="translate(0 -6)" />
+            </svg>
+            撤销上一步
+          </button>
+          <button class="utility-button" id="resetButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 7v5h-5" />
+              <path d="M19 12a7 7 0 1 0-2 5" />
+            </svg>
+            重新开始
+          </button>
+        </div>
+        <div class="corner-suits corner-suits--right" aria-hidden="true">
+          <span>♥</span><span>♣</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="players-grid" id="playersGrid" aria-label="三名玩家计分区"></section>
+
+        <section class="history-panel" aria-labelledby="historyTitle">
+          <div class="history-heading">
+            <div>
+              <h2 id="historyTitle">计分记录</h2>
+              <p>最近的操作排在最前面</p>
+            </div>
+            <span id="historyCount" class="history-count">0 条</span>
+          </div>
+          <ol class="history-list" id="historyList"></ol>
+          <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3h8l4 4v14H7z" />
+              <path d="M15 3v5h5M10 12h6M10 16h4" />
+            </svg>
+            <p>还没有计分记录</p>
+            <span>点击任意玩家的加减分按钮开始</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="reset-dialog" id="resetDialog">
+      <form method="dialog">
+        <div class="dialog-suit" aria-hidden="true">♣</div>
+        <h2>重新开始计分？</h2>
+        <p>三名玩家的分数和全部计分记录都会清零，玩家姓名将保留。</p>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button--quiet" value="cancel">取消</button>
+          <button class="dialog-button dialog-button--danger" id="confirmReset" value="confirm">
+            确认清零
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="score-engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
