@@ -30,7 +30,13 @@ vercel --prod
 dizhu.kevinspace.org.cn
 ```
 
-域名在 Vercel 项目中添加后，需要在阿里云 DNS 为主域名 `kevinspace.org.cn` 配置 Vercel 返回的验证或 CNAME 记录。最终以 Vercel 的域名配置检查结果为准。
+当前在阿里云 DNS 使用以下记录：
+
+| 主机记录 | 类型 | 值 | TTL |
+| --- | --- | --- | --- |
+| `dizhu` | `A` | `76.76.21.21` | `600` |
+
+该记录由 Vercel 在添加域名时返回，并已通过 Google Public DNS 与实际 HTTPS 请求验证。
 
 ## 发布后验证
 
